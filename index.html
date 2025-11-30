@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บุญบั้งไฟ (Boon Bang Fai)</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f0f0f0;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+
+    .header {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+      flex-shrink: 0;
+    }
+
+
+    .logo-link {
+      text-decoration: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-text {
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      gap: 5px;
+    }
+
+    .nav-link {
+      padding: 10px 15px;
+      margin: 0 5px;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      background-color: #c00000;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      display: block;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background-color: #a00000;
+    }
+
+
+    .nav-link.active {
+      background-color: #ff0000;
+    }
+
+
+    .auth-center-buttons {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 50px;
+      z-index: 10;
+    }
+
+    .auth-button-center {
+      padding: 15px 40px;
+      background-color: #c00000;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+      width: 150px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .auth-button-center:hover {
+      background-color: #a00000;
+    }
+
+
+    .main-content {
+      background-image: url('113.jpg');
+      background-size: cover;
+      background-position: center;
+      flex-grow: 1;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .content-box {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 20px;
+      width: 80%;
+      max-width: 900px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      display: flex;
+    }
+
+
+    .left-image-container {
+      flex: 1;
+      padding-right: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .rocket-icon {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .thai-flag {
+      width: 100px;
+      margin-top: 10px;
+    }
+
+
+    .right-text-content {
+      flex: 2;
+    }
+
+    .page-title {
+      color: #c00000;
+      font-size: 28px;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.4);
+      padding-top: 60px;
+    }
+
+    .modal-content {
+      background-color: #2fb9c3;
+      margin: 5% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 400px;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .close-button {
+      color: white;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      cursor: pointer;
+    }
+
+    .close-button:hover,
+    .close-button:focus {
+      color: #ccc;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      color: white;
+      font-size: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px;
+      margin: 5px 0;
+      box-sizing: border-box;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .modal-button-full {
+      width: 100%;
+      background-color: #c00000;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+      padding: 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+    }
+
+    .modal-button-full:hover {
+      background-color: #a00000;
+    }
+
+
+    .footer {
+      background-color: #f8f8f8;
+      color: #333;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 16px;
+      border-top: 1px solid #e0e0e0;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+
+    .footer p {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <a href="#" class="logo-link" onclick="changePage('home'); return false;">
+      <div class="logo">
+        <img src="bun.jpg" alt="Logo" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+        <span class="logo-text">บุญบั้งไฟ</span>
+      </div>
+    </a>
+
+    <div class="nav">
+      <a class="nav-link active" data-page="home">หน้าแรก</a>
+      <a class="nav-link" data-page="history">ประวัติ</a>
+      <a class="nav-link" data-page="location">สถานที่</a>
+      <a class="nav-link" data-page="about">เกี่ยวกับ</a>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="auth-center-buttons" id="auth-center-buttons">
+      <button class="auth-button-center" onclick="openModal('signup')">sign up</button>
+      <button class="auth-button-center" onclick="openModal('login')">log in</button>
+    </div>
+
+    <div class="content-box" id="content-box">
+      <div class="left-image-container">
+        <img src="114.jpg" alt="Rocket Icon" class="rocket-icon">
+        <img src="https://via.placeholder.com/100x60/c00000/FFFFFF?text=Thai+Flag" alt="Thai Flag" class="thai-flag">
+      </div>
+
+      <div class="right-text-content" id="page-content">
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>made by 67162110556-4</p>
+  </div>
+
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" onclick="closeModal('signup')">&times;</span>
+      <div class="modal-title">sign up</div>
+      <form>
+        <div class="input-group"><input type="text" class="modal-input" placeholder="ชื่อ"></div>
+        <div class="input-group"><input type="text" class="modal-input" placeholder="นามสกุล"></div>
+        <div class="input-group"><input type="text" class="modal-input" placeholder="จังหวัด"></div>
+        <div class="input-group"><input type="text" class="modal-input" placeholder="สัญชาติ"></div>
+        <button type="submit" class="modal-button-full">sign up</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" onclick="closeModal('login')">&times;</span>
+      <div class="modal-title">log in</div>
+      <form>
+        <div class="input-group"><input type="text" class="modal-input" placeholder="username"></div>
+        <div class="input-group"><input type="password" class="modal-input" placeholder="password"></div>
+        <button type="submit" class="modal-button-full">log in</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // โครงสร้างเนื้อหาของแต่ละหน้า
+    const pages = {
+      'home': {
+        title: 'หน้าแรก',
+        content: ``,
+        // ตั้งค่าหน้า Home ให้แสดงปุ่มกลางจอและซ่อน Content Box
+        showAuthCenter: true,
+        showContentBox: false
+      },
+      'history': {
+        title: 'ประวัติ',
+        content: `
+                    <p>บุญบั้งไฟเป็นประเพณีสำคัญของชาวอีสานที่เกี่ยวกับการบูชาพญาแถน เพื่อขอให้ฝนตกต้องตามฤดูกาล โดยมีความเชื่อว่าเป็น การส่งสัญญาณไปยังพญาแถนให้บันดาลฝนฟ้ามาให้เพื่อความอุดมสมบูรณ์ในการทำนา</p>
+                    <p>ประเพณีนี้เป็นส่วนหนึ่งของ <strong>"ฮีตสิบสอง"</strong> หรือ งานบุญสิบสองเดือน และนิยมจัดในเดือน 6 หรือเดือน 7 (ประมาณเดือนพฤษภาคม-มิถุนายน) ก่อนเข้าสู่ฤดูทำนา</p>
+                `,
+        showAuthCenter: false,
+        showContentBox: true
+      },
+      'location': {
+        title: 'สถานที่',
+        content: `
+                    <p>บุญบั้งไฟจัดขึ้นในหลายพื้นที่ โดยหลักคือ <strong>ภาคอีสาน</strong> ที่มีหลายจังหวัด เช่น ยโสธร, ร้อยเอ็ด, กาฬสินธุ์, อุดรธานี, ขอนแก่น และอื่นๆ นอกจากนี้ยังมีการจัดใน <strong>ภาคกลาง</strong> เช่น เพชรบูรณ์, นครสวรรค์ และอุทัยธานี ซึ่งมีประชาชนชาวอีสานอพยพไปอยู่เป็นจำนวนมาก และใน <strong>ภาคใต้</strong> ที่อำเภอสุคิริน จังหวัดนราธิวาส</p>
+                `,
+        showAuthCenter: false,
+        showContentBox: true
+      },
+      'about': {
+        title: 'เกี่ยวกับ',
+        content: `
+                    <p>บุญบั้งไฟเป็นประเพณีสำคัญของชาวอีสานที่เกี่ยวกับการบูชาพญาแถน เพื่อขอให้ฝนตกต้องตามฤดูกาล โดยมีความเชื่อว่าเป็น การส่งสัญญาณไปยังพญาแถนให้บันดาลฝนฟ้ามาให้เพื่อความอุดมสมบูรณ์ในการทำนา</p>
+                    <p>ประเพณีนี้เป็นส่วนหนึ่งของ <strong>"ฮีตสิบสอง"</strong> หรือ งานบุญสิบสองเดือน และนิยมจัดในเดือน 6 หรือเดือน 7 (ประมาณเดือนพฤษภาคม-มิถุนายน) ก่อนเข้าสู่ฤดูทำนา</p>
+                `,
+        showAuthCenter: false,
+        showContentBox: true
+      }
+    };
+
+    const pageContentEl = document.getElementById('page-content');
+    const contentBoxEl = document.getElementById('content-box');
+    const authCenterButtonsEl = document.getElementById('auth-center-buttons');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+
+    function changePage(pageId) {
+      const pageData = pages[pageId];
+
+
+      pageContentEl.innerHTML = pageData.showContentBox ? `<h2 class="page-title">${pageData.title}</h2>` + pageData.content : '';
+
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-page') === pageId) {
+          link.classList.add('active');
+        }
+      });
+
+
+      if (pageData.showAuthCenter) {
+        authCenterButtonsEl.style.display = 'flex';
+      } else {
+        authCenterButtonsEl.style.display = 'none';
+      }
+
+
+      if (pageData.showContentBox) {
+        contentBoxEl.style.display = 'flex';
+      } else {
+        contentBoxEl.style.display = 'none';
+      }
+    }
+
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const pageId = link.getAttribute('data-page');
+        changePage(pageId);
+      });
+    });
+
+
+    function openModal(modalType) {
+      if (modalType === 'signup') {
+        document.getElementById('signupModal').style.display = 'block';
+      } else if (modalType === 'login') {
+        document.getElementById('loginModal').style.display = 'block';
+      }
+    }
+
+
+    function closeModal(modalType) {
+      if (modalType === 'signup') {
+        document.getElementById('signupModal').style.display = 'none';
+      } else if (modalType === 'login') {
+        document.getElementById('loginModal').style.display = 'none';
+      }
+    }
+
+
+    window.onclick = function (event) {
+      if (event.target === document.getElementById('signupModal')) {
+        document.getElementById('signupModal').style.display = 'none';
+      }
+      if (event.target === document.getElementById('loginModal')) {
+        document.getElementById('loginModal').style.display = 'none';
+      }
+    }
+
+
+    changePage('home');
+  </script>
+
+</body>
+
+</html>
